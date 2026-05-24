@@ -80,7 +80,7 @@ export default function Dashboard() {
   // Console auto scroll
   const consoleEndRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (consoleEndRef.current) {
+    if (consoleEndRef.current && typeof consoleEndRef.current.scrollIntoView === 'function') {
       consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [consoleLogs]);
